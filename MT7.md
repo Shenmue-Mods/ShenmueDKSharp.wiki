@@ -3,6 +3,15 @@ The MT7 models are similar to the HRC Softimage|3D format with the 4 Byte identi
 # Diagram [WIP]
 ![](https://puu.sh/BzLeS/1e9d04c137.png)
 
+# MT7 Types/Formats
+| Type | Description |
+| ------------- | ------------- |
+| MDCX/7 | Character Model |
+| MDLX/7 | Map Geometry |
+| MDOX/7 | Map Geometry |
+| MDPX/7 | Static Prop Models |
+| MDHX/7 | MDCX Node's for Hand models |
+
 # Tokens
 | Identifier | Value | Value (Endianess Flip) | Description |
 | ------------- | ------------- | ------------- | ------------- |
