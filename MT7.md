@@ -1,4 +1,4 @@
-The MT7 format is a container for multiple sub format.
+The MT7 format is a container for multiple sub formats.
 
 # MT7 Types/Formats
 | Type | Description |
