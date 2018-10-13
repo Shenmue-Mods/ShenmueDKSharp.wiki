@@ -4,6 +4,7 @@
     * [AFS/IDX](https://github.com/philyeahz/ShenmueDKSharp/wiki/AFS-&-IDX)
     * [PKF](https://github.com/philyeahz/ShenmueDKSharp/wiki/PKF)
     * [PKS](https://github.com/philyeahz/ShenmueDKSharp/wiki/PKS)
+    * [SPR](https://github.com/philyeahz/ShenmueDKSharp/wiki/SPR)
   * Models
     * [MT7](https://github.com/philyeahz/ShenmueDKSharp/wiki/MT7)
   * Images
