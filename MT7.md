@@ -3,11 +3,99 @@ The MT7 format is a container for multiple sub formats.
 # MT7 Types/Formats
 | Type | Description |
 | ------------- | ------------- |
-| MDCX/7 | Character Model |
+| [MDCX/7](https://github.com/philyeahz/ShenmueDKSharp/wiki/MDCX-7) | Character Model |
 | MDLX/7 | Map Geometry |
 | MDOX/7 | Map Geometry |
 | MDPX/7 | Static Prop Models |
 | MDHX/7 | MDCX Node's for Hand models |
+
+# Texture Dictionary
+Often there is an texture dictionary present with the some information about the texture and the texture id/name.
+
+## Texture Entry (16 Bytes)
+| Position | Length | Description |
+| ------------- | ------------- | ------------- |
+| 0x00 | 0x02 | Width |
+| 0x02 | 0x02 | Height |
+| 0x04 | 0x04 | Unknown |
+| 0x08 | 0x04 | Unknown |
+| 0x0C | 0x04 | Entry Index |
+
+### Texture Name Entry (8 Bytes)
+These texture names come after the texture entries.
+
+| Position | Length | Description |
+| ------------- | ------------- | ------------- |
+| 0x00 | 0x04 | ID |
+| 0x04 | 0x04 | Name |
+
+# Node Location Dictionary
+Sometimes there is an dictionary with some of the node locations. I would ignore those and just use the first root node and go by the normal node tree structure.
+
+## Node Dictionary Entry
+| Position | Length | Description |
+| ------------- | ------------- | ------------- |
+| 0x00 | 0x04 | Offset |
+
+# MT7 Node (64 Bytes)
+Each node holds the transform values and the node structure.
+Also if the node has an mesh an XB01 offset is also present.
+
+| Position | Length | Description |
+| ------------- | ------------- | ------------- |
+| 0x00 | 0x04 | ID or some flags |
+| 0x04 | 0x0C | Translate (X,Y,Z) |
+| 0x10 | 0x0C | Rotation (X,Y,Z) |
+| 0x1C | 0x0C | Scale (X,Y,Z) |
+| 0x28 | 0x04 | XB01 Offset |
+| 0x2C | 0x04 | Child Offset |
+| 0x30 | 0x04 | Sibling Offset |
+| 0x34 | 0x04 | Parent Offset |
+| 0x38 | 0x08 | Reserved |
+
+## Sub Nodes
+In all formats except MDOX/7 and MDLX/7 there is an sub node present after the MT7 node.
+
+# TXT7 (12 Bytes)
+This segment holds the embedded textures for the model and is optional.
+Often you don't get all the textures from the TXT7 segment, so always search for the texture ID/Name in other folders/files.
+
+| Position | Length | Value | Description |
+| ------------- | ------------- | ------------- | ------------- |
+| 0x00 | 0x04 | 0x54585437 (TXT7) | TXT7 Identifier |
+| 0x04 | 0x04 | - | TXT7 Size |
+| 0x04 | 0x04 | - | TXT7 Entry Count |
+
+## TXT7 Texture Offset Entry
+
+| Position | Length | Description |
+| ------------- | ------------- | ------------- |
+| 0x00 | 0x04 | Offset |
+
+## TXT7 Texture Name Entry
+These texture names come after the texture entries.
+
+| Position | Length | Description |
+| ------------- | ------------- | ------------- |
+| 0x00 | 0x04 | Texture ID |
+| 0x04 | 0x04 | Texture Name |
+
+# XB01
+This segment is for the mesh data and holds the faces (strips) for the mesh and the vertices themself.
+
+| Position | Length | Value | Description |
+| ------------- | ------------- | ------------- | ------------- |
+| 0x00 | 0x04 | 0x58423031 (XB01) | XB01 Identifier |
+| 0x18 | 0x04 | - | Offset to first XB01 group |
+| 0x1C | 0x04 | - | Offset to vertices (or size of strips) |
+
+# FACE
+This segment is only present in character models (MDCX/7).
+
+# CLSG
+This segment is only present in character models (MDCX/7).
+
+
 
 # Tokens
 | Identifier | Value | Value (Endianess Flip) | Description |
@@ -40,65 +128,3 @@ The MT7 format is a container for multiple sub formats.
 | fREe | 0x66524565 | 0x65455266 | - |
 | VMPL | 0x564D504C | 0x4C504D56 | - |
 | SHDM | 0x5348444D | 0x4D444853 | - |
-
-## MDCX
-### Header
-| Position | Length | Value | Description |
-| ------------- | ------------- | ------------- | ------------- |
-| 0x00 | 0x04 | 0x4D444358 (MDCX) | MDCX Identifier |
-| 0x04 | 0x04 | - | TEX7 Offset |
-| 0x08 | 0x04 | - | Offset to first MDCX Entry |
-| 0x0C | 0x04 | - | Count of TXT7 entries |
-
-#### MDCX Entry (64 Bytes + MDCX Bytes)
-This offset is used by the sub_004C84E0 routine and this routine jumps all over the place, even over other MDCX identifier.
-
-| Position | Length | Description |
-| ------------- | ------------- | ------------- |
-| 0x00 | 0x04 | Some Flags? |
-| 0x04 | 0x0C | Translate (X,Y,Z) |
-| 0x10 | 0x0C | Rotation (X,Y,Z) |
-| 0x1C | 0x0C | Scale (X,Y,Z) |
-| 0x28 | 0x04 | XB01 Offset |
-| 0x2C | 0x04 | Child Entry? |
-| 0x30 | 0x04 | Sibling Entry? |
-| 0x34 | 0x04 | Previous Entry? |
-| 0x38 | 0x08 | Reserved |
-| 0x40 | 0x04 | MDCX Identifier |
-| 0x44 | 0x40 | 4x4 Matrix |
-| 0x84 | 0x04 | Count of some Entries |
-| 0x88 | 0x08 * Count | Entries |
-| 0x?? | 0x?? | Optional other tokens |
-
-#### TXT7 entries
-| Position | Length | Description |
-| ------------- | ------------- | ------------- |
-| 0x00 | 0x04 | Unknown |
-| 0x04 | 0x04 | Unknown |
-| 0x08 | 0x04 | Unknown |
-| 0x0C | 0x04 | Entry Index |
-
-Each entry is 16 byte long.
-If entries are present than after the entries there is an 8 byte thingy for each entry.
-These entries correspond to the TXT7 Entry Texture Name's.
-
-#### XB01 Location Dictionary
-After the unknown entries (if present, else they come right after the header) there is an dictionary with all the XB01 locations which hold the faces infos. The sub_004CD570 routine modifies these location entries, which is called BEFORE the sub_004C84E0 routine.
-
-## TXT7
-| Position | Length | Value | Description |
-| ------------- | ------------- | ------------- | ------------- |
-| 0x00 | 0x04 | 0x54585437 (TXT7) | TXT7 Identifier |
-| 0x04 | 0x04 | - | TXT7 Size |
-| 0x04 | 0x04 | - | TXT7 Entry Count |
-
-### TXT7 Entry
-Each entry has 4 Bytes for the Offset and 8 Bytes for the texture name. Again the texture names come after the entries (offsets).
-
-## XB01
-| Position | Length | Value | Description |
-| ------------- | ------------- | ------------- | ------------- |
-| 0x00 | 0x04 | 0x58423031 (XB01) | XB01 Identifier |
-| 0x18 | 0x04 | - | Count + 0x6 * 4? |
-| 0x1C | 0x04 | - | Unknown |
-| 0x28 | 0x04 | - | Unknown * 4 + 0x20 |
