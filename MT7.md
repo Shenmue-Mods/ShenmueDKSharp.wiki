@@ -1,4 +1,4 @@
-The MT7 models are similar to the HRC Softimage|3D format with the 4 Byte identifier thingy.
+The MT7 format is a container for multiple sub format.
 
 # MT7 Types/Formats
 | Type | Description |
