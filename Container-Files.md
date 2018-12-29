@@ -146,3 +146,16 @@ public void PackTAC(string tadFilepath, string tacFilepath, List<TADEntry> entri
   tad.Write(tadFilepath);
 }
 ```
+### Extract single file from TAC
+```csharp
+public void ExtractFile(string tadFilepath, string searchFile, string outputFile)
+{
+  TAD tad = new TAD(tadFilepath);
+  TAC tac = new TAC(tad);
+  byte[] fileBuffer = tac.GetFileBuffer(searchFile);
+  using(FileStream stream = new FileStream(outputFile, FileMode.Create))
+  {
+    stream.Write(fileBuffer, 0, fileBuffer.Length);
+  }
+}
+```
