@@ -60,7 +60,7 @@ using ShenmueDKSharp.Files.Models;
 	 
 public void ExportMT5(string mt5Filepath, string objFilepath)
 {
-  MT5 mt5 = new MT5(mt7Filepath);
+  MT5 mt5 = new MT5(mt5Filepath);
   OBJ obj = new OBJ(mt5);
   obj.Write(objFilepath);
 }
