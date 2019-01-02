@@ -1,6 +1,6 @@
 # Adding textures with directory search
 This will search the whole directory recursively for TEXN files and add them to the database.
-Textures with the same ID/Name will not be added.
+Textures with the same ID/Name that are already inside the database will not be added.
 ```csharp
 public void AddTextures(string folder)
 {
