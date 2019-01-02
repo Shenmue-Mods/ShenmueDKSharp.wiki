@@ -1,10 +1,18 @@
 # Adding textures with directory search
 This will search the whole directory recursively for TEXN files and add them to the database.
+Textures with the same ID/Name will not be added.
 ```csharp
 public void AddTextures(string folder)
 {
   TextureDatabase.SearchDirectory(folder);
 }
+```
+
+# Automatic texture adding
+The database defaults to adding any textures from PKF or SPR files during their read process.
+Setting this static property to false will disable that.
+```csharp
+TextureDatabase.Automatic = false;
 ```
 
 # Find texture
